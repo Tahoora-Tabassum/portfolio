@@ -2344,6 +2344,20 @@ function PhilosophySection() {
     offset: ["start end", "end start"]
   });
 
+  const headlineWords = [
+    "I",
+    "don't",
+    "learn",
+    "because",
+    "I",
+    "know.",
+    "I",
+    "learn",
+    "because",
+    "I",
+    "wonder."
+  ];
+
   const paragraphs = [
     "I've never believed that someone has to be completely prepared before beginning.",
     "Every meaningful thing I've built started with a single question:",
@@ -2351,7 +2365,7 @@ function PhilosophySection() {
     "That question led me into open source, computer vision, interface design, and accessibility.",
     "Each project became another way to learn—not after I was ready, but by becoming ready through building."
   ];
-
+  const paragraphWords = paragraphs.join(" ").split(" ");
   // Tokenize paragraphs into words and assign a global sequence index for staggered fade
   const paraWords = useMemo(() => paragraphs.map(p => p.split(" ")), []);
 
