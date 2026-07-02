@@ -57,7 +57,7 @@ Every project in this portfolio started with a simple question:
 
 ## 📬 Connect
 
-- 🌐 **Portfolio:** https://your-portfolio-url.vercel.app *(update after deployment)*
+- 🌐 **Portfolio:** 
 - 💼 **LinkedIn:** https://www.linkedin.com/in/tahoora-tabassum-91551231b/
 - 💻 **GitHub:** https://github.com/Tahoora-Tabassum
 - ✍️ **Dev.to:** https://dev.to/tahoora_tabassum
