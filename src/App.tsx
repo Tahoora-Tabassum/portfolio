@@ -2337,16 +2337,39 @@ function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: strin
 // ==========================================
 function PhilosophySection() {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // We use scroll scrollYProgress over the section to reveal words gracefully
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
   });
 
-  const headline = "I don't learn because I know. I learn because I wonder.";
-  const headlineWords = headline.split(" ");
+  const paragraphs = [
+    "I've never believed that someone has to be completely prepared before beginning.",
+    "Every meaningful thing I've built started with a single question:",
+    "\"What happens if I try?\"",
+    "That question led me into open source, computer vision, interface design, and accessibility.",
+    "Each project became another way to learn—not after I was ready, but by becoming ready through building."
+  ];
 
-  const paragraph = "I've never believed that someone has to be completely prepared before beginning. Every meaningful thing I've built started with a question: 'What happens if I try?' Curiosity pushed me toward open source. Curiosity led me to Computer Vision. Curiosity inspired Sign2Speech. Curiosity made me learn design. Curiosity continues to shape who I become.";
-  const paragraphWords = paragraph.split(" ");
+  // Tokenize paragraphs into words and assign a global sequence index for staggered fade
+  const paraWords = useMemo(() => paragraphs.map(p => p.split(" ")), []);
+
+  const totalWords = useMemo(() => {
+    return paraWords.reduce((acc, words) => acc + words.length, 0);
+  }, [paraWords]);
+
+  // Render pre-calculated indices
+  const paragraphsWithIndices = useMemo(() => {
+    let globalIdx = 0;
+    return paraWords.map((words) => {
+      const mapped = words.map((word) => ({
+        text: word,
+        idx: globalIdx++
+      }));
+      return mapped;
+    });
+  }, [paraWords]);
 
   return (
     <section
@@ -3910,10 +3933,10 @@ export default function App() {
               >
                 <span className="text-xs uppercase tracking-[0.3em] text-[#89AACC] font-bold">Mindset</span>
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-sans font-medium tracking-tight text-white mt-1">
-                  Built on <span className="font-display italic font-light text-[#89AACC]">Curiosity</span>
+                  What Drives <span className="font-display italic font-light text-[#89AACC]">Me</span>
                 </h2>
                 <p className="text-xs md:text-sm text-muted mt-3 leading-relaxed max-w-2xl mx-auto italic">
-                  "I may be at the beginning of my professional journey, but every challenge has become an opportunity to learn something new."
+                  "Progress doesn't begin with certainty. It begins with the willingness to explore, experiment, and keep building."
                 </p>
               </motion.div>
 
